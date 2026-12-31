@@ -1,0 +1,63 @@
+{
+  "name": "dsh-go-token-total",
+  "version": "0.1.0",
+  "description": "Total token usage across every local DSH Go conversation, with a composer status strip and a native panel.",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-go",
+    "deepseek-harness",
+    "plugin",
+    "token",
+    "usage"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "xiny3929-dotcom"
+  },
+  "homepage": "https://github.com/xiny3929-dotcom/dsh-go-token-total#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiny3929-dotcom/dsh-go-token-total.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xiny3929-dotcom/dsh-go-token-total/issues"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "Token 总量", "en": "Token Total" },
+    "icon": "chart",
+    "contributes": {
+      "composer.strip": [
+        { "id": "grand-total", "icon": "chart", "panel": "overview" }
+      ],
+      "panels": [
+        {
+          "id": "overview",
+          "title": { "zh": "Token 总量", "en": "Token Total" },
+          "icon": "chart",
+          "placement": ["session.tab", "chat.panel", "features"]
+        }
+      ]
+    }
+  }
+}
